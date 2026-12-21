@@ -35,10 +35,11 @@
     --shadow-2:0 2px 8px rgba(0,0,0,.5), 0 20px 48px rgba(0,0,0,.55);
     --ring:0 0 0 3px rgba(129,140,248,.35);
   }
+  body{background-image:radial-gradient(1100px 460px at 88% -180px, rgba(129,140,248,.15), transparent 62%), radial-gradient(900px 420px at 6% -220px, rgba(225,86,140,.10), transparent 60%)}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--bg);background-image:radial-gradient(1100px 460px at 88% -180px, rgba(124,108,246,.11), transparent 62%), radial-gradient(900px 420px at 6% -220px, rgba(225,86,140,.08), transparent 60%);background-repeat:no-repeat;color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:var(--accent-text);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input,select{font-family:inherit;font-size:13px;color:var(--text)}
@@ -89,9 +90,11 @@ mark{background:rgba(250,204,21,.42);color:inherit;border-radius:3px;padding:0 1
 .page{max-width:1480px;margin:0 auto;padding:0 28px 56px}
 
 /* hero */
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 2px 16px}
-.hero h1{margin:0;font-size:24px;font-weight:680;letter-spacing:-.025em;line-height:1.25}
-.hero-sub{margin:6px 0 0;color:var(--text-2);font-size:13px;line-height:1.55;max-width:720px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 2px 18px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;letter-spacing:.06em;color:var(--accent-text);margin-bottom:9px}
+.hero-eyebrow:before{content:"";width:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,#5b5bf0,#e1568c)}
+.hero h1{margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.hero-sub{margin:6px 0 0;color:var(--text-2);font-size:13px;line-height:1.55;max-width:780px}
 .stats{display:flex;align-items:flex-end;gap:0;flex-wrap:wrap}
 .stat{padding:0 20px;border-left:1px solid var(--border)}
 .stat:first-child{border-left:none;padding-left:0}
@@ -101,18 +104,24 @@ mark{background:rgba(250,204,21,.42);color:inherit;border-radius:3px;padding:0 1
 
 /* category pills */
 .catbar{position:relative;margin:0 -2px 12px;padding:2px}
-.catscroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
-.catscroll::-webkit-scrollbar{display:none}
-.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-2);font-size:12.5px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.pill:hover{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
-.pill .n{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;font-weight:500}
-.pill.on{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
-.pill.on .n{color:var(--bg);opacity:.6}
+.catscroll{display:flex;gap:7px;flex-wrap:wrap;padding:2px 2px 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:12.5px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.pill:hover{color:var(--text);border-color:var(--border-strong);box-shadow:var(--shadow-1)}
+.pill .n{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;font-weight:550}
+.pill .pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pill.on{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600;box-shadow:none}
+.pill.on .n{color:inherit;opacity:.6}
+.pill.on .pdot{box-shadow:0 0 0 1.5px var(--bg)}
 
 /* toolbar */
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.toolbar .left,.toolbar .right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.toolbar .right{margin-left:auto}
+.toolbar{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.trow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trow .right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trow.filters{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.seg-label{font-size:11.5px;color:var(--text-3);margin:0 2px 0 4px}
+.result-count{font-size:12px;color:var(--text-3);white-space:nowrap}
+.result-count b{color:var(--text);font-weight:650}
+.vsep{width:1px;height:18px;background:var(--border);margin:0 4px}
 .select{appearance:none;-webkit-appearance:none;height:30px;padding:0 26px 0 10px;border-radius:8px;border:1px solid var(--border);background-color:transparent;color:var(--text-2);font-size:12.5px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b8b93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
 .select:hover{background-color:var(--surface);border-color:var(--border-strong);color:var(--text)}
@@ -132,22 +141,24 @@ mark{background:rgba(250,204,21,.42);color:inherit;border-radius:3px;padding:0 1
 
 /* ---------- board ---------- */
 .board{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;align-items:flex-start;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
-.col{flex:0 0 322px;width:322px;background:var(--surface-2);border-radius:var(--r-col);padding:10px;max-height:calc(100vh - 242px);overflow-y:auto;scrollbar-width:thin;scroll-snap-align:start}
+.col{flex:0 0 322px;width:322px;background:var(--surface-2);background:color-mix(in srgb, var(--cat, transparent) 7%, var(--surface-2));border-radius:var(--r-col);padding:10px;max-height:calc(100vh - 242px);overflow-y:auto;scrollbar-width:thin;scroll-snap-align:start}
 .col.nogroup{flex:1 1 100%;width:100%;background:transparent;padding:0;max-height:none;overflow:visible}
 .board.stretch .col{flex:1 1 322px;width:auto;min-width:300px;max-width:520px;max-height:none}
-.col-head{position:sticky;top:-10px;z-index:2;background:var(--surface-2);display:flex;align-items:center;gap:8px;padding:8px 8px 10px;border-radius:12px}
+.col-head{position:sticky;top:-10px;z-index:2;background:var(--surface-2);background:color-mix(in srgb, var(--cat, transparent) 7%, var(--surface-2));display:flex;align-items:center;gap:8px;padding:8px 8px 10px;border-radius:12px}
 .col.nogroup .col-head{background:transparent;position:static;padding:4px 2px 10px}
-.col-emoji{font-size:13px;line-height:1;width:18px;text-align:center;flex-shrink:0;opacity:.85}
-.col-title{font-size:13px;font-weight:650;letter-spacing:-.005em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.col-emoji{font-size:12.5px;line-height:1;width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:color-mix(in srgb, var(--cat, #8b8b93) 18%, transparent)}
+.col-title{font-size:13.5px;font-weight:680;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .col-sub{font-weight:450;color:var(--text-3);font-size:11.5px;margin-left:6px}
-.col-count{font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums;font-weight:550;flex-shrink:0}
+.col-count{font-size:11.5px;color:var(--text-2);font-variant-numeric:tabular-nums;font-weight:650;flex-shrink:0;padding:2px 8px;border-radius:999px;background:color-mix(in srgb, var(--cat, #8b8b93) 16%, transparent)}
 .cards{display:flex;flex-direction:column;gap:8px}
 .cards.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .col-empty{color:var(--text-3);font-size:12px;padding:18px 8px 22px;text-align:center}
 
 /* card */
 .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:13px 14px 11px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:border-color .15s,box-shadow .2s,transform .2s;outline:none}
-.card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-1);transform:translateY(-1px)}
+.card:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--cat, transparent);opacity:.9;transition:top .2s,bottom .2s,opacity .2s}
+.card:hover{border-color:color-mix(in srgb, var(--cat, var(--border-strong)) 42%, var(--border-strong));box-shadow:var(--shadow-2), var(--shadow-1);transform:translateY(-1px)}
+.card:hover:before{top:8px;bottom:8px;opacity:1}
 .card:focus-visible{border-color:var(--accent);box-shadow:var(--ring)}
 .card-top{display:flex;align-items:flex-start;gap:6px}
 .card-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-3);line-height:1.2;margin-bottom:3px}
@@ -257,7 +268,11 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
   .stat-num{font-size:18px}
   .col{flex:0 0 86vw;width:86vw;max-height:none;scroll-snap-align:center}
   .board{scroll-snap-type:x mandatory;margin:0 -16px;padding-left:16px;padding-right:16px}
-  .toolbar .right{margin-left:0}
+  .toolbar .right,.trow .right{margin-left:0}
+  .trow.filters{border-bottom:none;padding-bottom:0}
+  .catscroll{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 5px}
+  .catscroll::-webkit-scrollbar{display:none}
+  .pill{height:30px;padding:0 11px;font-size:12.5px;flex-shrink:0}
   #q{font-size:16px;height:40px}
   .collapse-label{display:none!important}
   .drawer{top:0;right:0;bottom:0;width:100vw;border-radius:0;border:none}
@@ -303,6 +318,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
 <main class="page">
   <section class="hero">
     <div>
+      <div class="hero-eyebrow">开源导师 · 每周精选清单</div>
       <h1>精选开源项目</h1>
       <p class="hero-sub" id="subTitle">正在加载…</p>
     </div>
@@ -314,12 +330,13 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
   </nav>
 
   <section class="toolbar" aria-label="筛选与视图">
-    <div class="left">
-      <select class="select" id="fLine" title="按线路筛选" aria-label="按线路筛选">
-        <option value="all">全部线路</option>
-        <option value="主业">🧑‍💻 主业线</option>
-        <option value="副业">🎬 副业线</option>
-      </select>
+    <div class="trow filters">
+      <div class="seg" id="lineSeg" role="group" aria-label="按线路筛选">
+        <button data-line="all" class="on">全部线路</button>
+        <button data-line="主业">🧑‍💻 主业线</button>
+        <button data-line="副业">🎬 副业线</button>
+      </div>
+      <span class="vsep"></span>
       <select class="select" id="fWeek" title="按周筛选" aria-label="按周筛选"></select>
       <select class="select" id="fLic" title="按许可证筛选" aria-label="按许可证筛选"></select>
       <select class="select" id="fLang" title="按语言筛选" aria-label="按语言筛选"></select>
@@ -332,28 +349,32 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
       <button class="tchip" id="tFav" aria-pressed="false"><span class="star-dot">★</span> 只看收藏</button>
       <button class="linkbtn" id="resetBtn" style="display:none">清除筛选</button>
     </div>
-    <div class="right">
-      <span class="collapse-label" style="font-size:11.5px;color:var(--text-3)">分组</span>
-      <div class="seg" id="groupSeg" role="group" aria-label="分组方式">
-        <button data-group="category" class="on">分类</button>
-        <button data-group="line">线路</button>
-        <button data-group="week">周</button>
-        <button data-group="none">无</button>
+    <div class="trow views">
+      <span class="result-count" id="resultCount"></span>
+      <div class="right">
+        <span class="seg-label collapse-label">分组</span>
+        <div class="seg" id="groupSeg" role="group" aria-label="分组方式">
+          <button data-group="category" class="on">分类</button>
+          <button data-group="line">线路</button>
+          <button data-group="week">周</button>
+          <button data-group="none">无</button>
+        </div>
+        <span class="seg-label collapse-label">视图</span>
+        <div class="seg" id="viewSeg" role="group" aria-label="视图">
+          <button data-view="board" class="on">看板</button>
+          <button data-view="table">表格</button>
+        </div>
+        <select class="select" id="fSort" title="排序" aria-label="排序">
+          <option value="stars">Star 最高</option>
+          <option value="pushed">最近更新</option>
+          <option value="weeks">最近入选</option>
+          <option value="multi">入选次数</option>
+          <option value="name">名称 A→Z</option>
+        </select>
+        <button class="iconbtn" id="exportBtn" title="导出 CSV（当前筛选结果）" aria-label="导出 CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+        </button>
       </div>
-      <div class="seg" id="viewSeg" role="group" aria-label="视图">
-        <button data-view="board" class="on">看板</button>
-        <button data-view="table">表格</button>
-      </div>
-      <select class="select" id="fSort" title="排序" aria-label="排序">
-        <option value="stars">Star 最高</option>
-        <option value="pushed">最近更新</option>
-        <option value="weeks">最近入选</option>
-        <option value="multi">入选次数</option>
-        <option value="name">名称 A→Z</option>
-      </select>
-      <button class="iconbtn" id="exportBtn" title="导出 CSV（当前筛选结果）" aria-label="导出 CSV">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-      </button>
     </div>
   </section>
 
@@ -413,6 +434,20 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
   }
   function catById(id){ if(!DATA) return null; for(var i=0;i<DATA.categories.length;i++){ if(DATA.categories[i].id === id) return DATA.categories[i]; } return null; }
   function catName(id){ var c = catById(id); return c ? c.label : id; }
+  function hexA(hex, a){
+    var h = String(hex || '').replace('#', '');
+    if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var n = parseInt(h, 16);
+    if(isNaN(n)) return 'rgba(139,139,147,' + a + ')';
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function addHex(hex, delta){
+    var h = String(hex || '').replace('#', '');
+    var n = parseInt(h, 16);
+    if(isNaN(n)) return hex;
+    function c(v){ v = v + delta; return Math.max(0, Math.min(255, v)); }
+    return '#' + [c((n>>16)&255), c((n>>8)&255), c(n&255)].map(function(v){ return ('0'+v.toString(16)).slice(-2); }).join('');
+  }
 
   /* ---------- filter / sort ---------- */
   function match(p){
@@ -484,8 +519,8 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     var st = DATA.stats;
     var latest = null;
     for(var i=0;i<DATA.weeks.length;i++){ if(DATA.weeks[i].week === st.latest_week) latest = DATA.weeks[i]; }
-    $('#subTitle').textContent = '把每期候选清单里推荐过的项目都收在一处 —— 共 ' + st.weeks_with_lists + ' 期清单、' + st.projects +
-      ' 个项目，按分类整理，可搜索筛选；每期新清单生成后自动归拢。';
+    $('#subTitle').textContent = '共 ' + st.weeks_with_lists + ' 期候选清单、' + st.projects +
+      ' 个项目，按分类整理 —— 可搜索、可筛选，点开看详情与历次入选记录；每期新清单生成后自动归拢。';
     $('#stamp').textContent = '更新于 ' + DATA.generated_at.slice(5, 16);
     var stats = [
       { n: st.projects, l: '精选项目' },
@@ -501,7 +536,11 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     var html = '<button class="pill' + (S.cat === 'all' ? ' on' : '') + '" data-cat="all">全部 <span class="n">' + st.projects + '</span></button>';
     DATA.categories.forEach(function(c){
       if(c.count === 0 && S.cat !== c.id) return;
-      html += '<button class="pill' + (S.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' + esc(c.label) + ' <span class="n">' + c.count + '</span></button>';
+      var col = CAT_COLOR[c.id] || '#8b8b93';
+      var on = S.cat === c.id;
+      var style = on ? ' style="background:' + hexA(col, .15) + ';border-color:' + hexA(col, .55) + ';color:var(--text);box-shadow:none"' : '';
+      html += '<button class="pill' + (on ? ' on' : '') + '" data-cat="' + c.id + '"' + style + '>' +
+        '<span class="pdot" style="background:' + col + '"></span>' + esc(c.label) + ' <span class="n">' + c.count + '</span></button>';
     });
     $('#catChips').innerHTML = html;
 
@@ -528,15 +567,15 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
 
     $('#fSort').value = S.sort;
     $('#fKind').value = S.kind;
-    $('#fLine').value = S.line;
     $('#tMulti').classList.toggle('on', S.multi);
     $('#tMulti').setAttribute('aria-pressed', S.multi ? 'true' : 'false');
     $('#tFav').classList.toggle('on', S.favOnly);
     $('#tFav').setAttribute('aria-pressed', S.favOnly ? 'true' : 'false');
-    ['#fWeek', '#fLic', '#fLang', '#fKind', '#fLine'].forEach(function(sel){
+    ['#fWeek', '#fLic', '#fLang', '#fKind'].forEach(function(sel){
       var el = $(sel); el.classList.toggle('active', el.value !== 'all');
     });
     $('#fSort').classList.toggle('active', S.sort !== 'stars');
+    document.querySelectorAll('#lineSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.line === S.line); });
     document.querySelectorAll('#catChips .pill').forEach(function(b){ b.classList.toggle('on', b.dataset.cat === S.cat); });
     document.querySelectorAll('#viewSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === S.view); });
     document.querySelectorAll('#groupSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.group === S.group); });
@@ -563,7 +602,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     if(st) badges += '<span class="badge ' + st + '">' + STATUS_LABEL[st] + '</span>';
     var licTxt = p.license === '见仓库' ? 'License 见仓库' : p.license;
     var descCls = 'desc' + (showCat ? ' long' : '');
-    return '<article class="card" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.repo) + '">' +
+    return '<article class="card" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.repo) + '" style="--cat:' + color + '">' +
       '<div class="card-top"><div style="flex:1;min-width:0">' + kicker +
         '<div class="repo">' + repoHTML(p.repo, S.q) + '</div></div>' +
         '<button class="favbtn' + (fav ? ' on' : '') + '" data-fav="' + esc(p.id) + '" title="' + (fav ? '取消收藏' : '收藏') + '" aria-label="' + (fav ? '取消收藏' : '收藏') + '" aria-pressed="' + (fav ? 'true' : 'false') + '">' + STAR_SVG + '</button></div>' +
@@ -586,6 +625,9 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     var list = filtered();
     syncURL();
     var content = $('#content');
+    var total = DATA.projects.length;
+    $('#resultCount').innerHTML = '显示 <b>' + list.length + '</b> / ' + total + ' 个项目' +
+      (S.q ? ' · 搜索“' + esc(S.q) + '”' : '') + (hasActiveFilter() && !S.q ? ' · 已筛选' : '');
     if(!list.length){
       content.innerHTML = '<div class="empty"><b>没有匹配的项目</b>换个关键词，或 <button class="linkbtn show" id="emptyReset">清除全部筛选</button></div>';
       var er = $('#emptyReset'); if(er) er.onclick = resetFilters;
@@ -602,24 +644,24 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
       DATA.categories.forEach(function(c){
         var items = list.filter(function(p){ return p.category === c.id; });
         if(!items.length && S.cat !== c.id) return;
-        cols.push({ emoji: c.emoji, title: c.label, items: items });
+        cols.push({ emoji: c.emoji, title: c.label, items: items, color: CAT_COLOR[c.id] || '#8b8b93' });
       });
     } else if(S.group === 'line'){
       ['主业', '副业'].forEach(function(ln){
         var items = list.filter(function(p){ return p.lines.indexOf(ln) >= 0; });
         if(!items.length) return;
-        cols.push({ emoji: ln === '主业' ? '🧑‍💻' : '🎬', title: ln + '线', sub: ln === '主业' ? '产品经理 · 工作提效' : 'AI 内容创作 · 副业', items: items });
+        cols.push({ emoji: ln === '主业' ? '🧑‍💻' : '🎬', title: ln + '线', sub: ln === '主业' ? '产品经理 · 工作提效' : 'AI 内容创作 · 副业', items: items, color: ln === '主业' ? '#4C8DF6' : '#E1568C' });
       });
     } else if(S.group === 'week'){
       DATA.weeks.forEach(function(w){
         if(!w.count) return;
         var items = list.filter(function(p){ return p.weeks.indexOf(w.week) >= 0; });
         if(!items.length) return;
-        cols.push({ emoji: '📅', title: w.week, sub: w.date ? w.date.slice(5) : '', items: items, extra: (w.search_words || []).join(' · ') });
+        cols.push({ emoji: '📅', title: w.week, sub: w.date ? w.date.slice(5) : '', items: items, extra: (w.search_words || []).join(' · '), color: '#6D72F0' });
       });
     }
     content.innerHTML = '<div class="board' + (cols.length <= 3 ? ' stretch' : '') + '">' + cols.map(function(c){
-      return '<section class="col" aria-label="' + esc(c.title) + '"><div class="col-head">' +
+      return '<section class="col" aria-label="' + esc(c.title) + '" style="--cat:' + (c.color || '#8b8b93') + '"><div class="col-head">' +
         '<span class="col-emoji" aria-hidden="true">' + c.emoji + '</span>' +
         '<span class="col-title" title="' + esc(c.title + (c.extra ? ' · 搜索词 ' + c.extra : '')) + '">' + esc(c.title) +
           (c.sub ? '<span class="col-sub">' + esc(c.sub) + '</span>' : '') + '</span>' +
@@ -815,7 +857,10 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
   $('#fLic').onchange = function(){ S.lic = this.value; render(); };
   $('#fLang').onchange = function(){ S.lang = this.value; render(); };
   $('#fKind').onchange = function(){ S.kind = this.value; render(); };
-  $('#fLine').onchange = function(){ S.line = this.value; render(); };
+  $('#lineSeg').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-line]'); if(!b) return;
+    S.line = b.dataset.line; render();
+  });
   $('#fSort').onchange = function(){ S.sort = this.value; render(); };
   $('#tMulti').onclick = function(){ S.multi = !S.multi; render(); };
   $('#tFav').onclick = function(){ S.favOnly = !S.favOnly; render(); };

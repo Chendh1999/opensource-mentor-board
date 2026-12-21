@@ -170,6 +170,15 @@ mark{background:rgba(250,204,21,.42);color:inherit;border-radius:3px;padding:0 1
 .favbtn.on{color:var(--star)}
 .card .desc{font-size:12.5px;color:var(--text-2);line-height:1.62;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;margin:0}
 .card .desc.long{-webkit-line-clamp:3}
+.domline{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--text-2);line-height:1.5}
+.dlabel{flex-shrink:0;font-size:10px;font-weight:650;letter-spacing:.02em;background:var(--accent-soft);color:var(--accent-text);padding:1px 5px;border-radius:4px;line-height:1.45}
+.dtext{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dom-box{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:11px 13px;background:var(--surface-2)}
+.dom-prod{font-size:13px;line-height:1.65;color:var(--text)}
+.dom-note{margin-top:6px;font-size:11px;color:var(--text-3)}
+.dom-lesson{margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);font-size:12.5px;line-height:1.65;color:var(--text-2)}
+.dom-lesson b{color:var(--accent-text);font-weight:650;margin-right:6px}
+.dom-none{font-size:12.5px;color:var(--text-3)}
 .card-foot{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-3);flex-wrap:wrap;margin-top:1px}
 .card-foot .sep{color:var(--text-4)}
 .card-foot .star{color:var(--star);font-weight:650;font-variant-numeric:tabular-nums}
@@ -195,6 +204,7 @@ table.tb tr:last-child td{border-bottom:none}
 table.tb tbody tr{cursor:pointer;transition:background .12s}
 table.tb tbody tr:hover{background:var(--surface-2)}
 td.td-desc{color:var(--text-2);font-size:12px;max-width:460px;line-height:1.55}
+td.td-dom{min-width:220px;max-width:280px}
 td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
 .catpill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-2);white-space:nowrap}
 
@@ -434,6 +444,14 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
   }
   function catById(id){ if(!DATA) return null; for(var i=0;i<DATA.categories.length;i++){ if(DATA.categories[i].id === id) return DATA.categories[i]; } return null; }
   function catName(id){ var c = catById(id); return c ? c.label : id; }
+  function domSplit(text){
+    var t = String(text || '').trim();
+    if(!t) return { products:'', lesson:'' };
+    var i = t.indexOf('｜借鉴');
+    if(i < 0) i = t.indexOf('|借鉴');
+    if(i < 0) return { products: t, lesson: '' };
+    return { products: t.slice(0, i).trim(), lesson: t.slice(i).replace(/^[｜|]\s*借鉴[:：]?\s*/, '').trim() };
+  }
   function hexA(hex, a){
     var h = String(hex || '').replace('#', '');
     if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
@@ -462,7 +480,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     if(S.favOnly && !favSet.has(p.id)) return false;
     if(S.q){
       var terms = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-      var hay = [p.repo, p.desc, p.meta_desc, catName(p.category), p.license, p.language, p.weeks.join(' '),
+      var hay = [p.repo, p.desc, p.meta_desc, p.domestic || '', catName(p.category), p.license, p.language, p.weeks.join(' '),
                  (p.topics||[]).join(' '), (p.tags||[]).join(' '), p.lines.join(' ')].join(' ').toLowerCase();
       for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i]) < 0) return false; }
     }
@@ -527,6 +545,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
       { n: st.weeks_with_lists, l: '期候选清单' },
       { n: st.categories_used, l: '个分类' },
       { n: st.relisted, l: '多次入选' },
+      { n: st.with_domestic || 0, l: '有国内对标' },
       { n: st.latest_week.replace(/^\d{4}-/, ''), l: '最新一期 · ' + (latest && latest.date ? latest.date.slice(5) : '') }
     ];
     $('#kpis').innerHTML = stats.map(function(x){
@@ -602,11 +621,14 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     if(st) badges += '<span class="badge ' + st + '">' + STATUS_LABEL[st] + '</span>';
     var licTxt = p.license === '见仓库' ? 'License 见仓库' : p.license;
     var descCls = 'desc' + (showCat ? ' long' : '');
+    var dom = domSplit(p.domestic);
+    var domLine = dom.products ? '<div class="domline" title="' + esc(p.domestic) + '"><span class="dlabel">国内</span><span class="dtext">' + hl(dom.products, S.q) + '</span></div>' : '';
     return '<article class="card" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.repo) + '" style="--cat:' + color + '">' +
       '<div class="card-top"><div style="flex:1;min-width:0">' + kicker +
         '<div class="repo">' + repoHTML(p.repo, S.q) + '</div></div>' +
         '<button class="favbtn' + (fav ? ' on' : '') + '" data-fav="' + esc(p.id) + '" title="' + (fav ? '取消收藏' : '收藏') + '" aria-label="' + (fav ? '取消收藏' : '收藏') + '" aria-pressed="' + (fav ? 'true' : 'false') + '">' + STAR_SVG + '</button></div>' +
       '<p class="' + descCls + '">' + hl(p.desc, S.q) + '</p>' +
+      domLine +
       '<div class="card-foot">' +
         '<span class="star" title="Star ' + fmtNum(p.stars) + '">★ ' + fmtCompact(p.stars) + '</span>' +
         '<span class="sep">·</span>' +
@@ -676,6 +698,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
       var st = stateMap[p.id];
       var fav = favSet.has(p.id);
       var color = CAT_COLOR[p.category] || '#8b8b93';
+      var dparts = domSplit(p.domestic);
       return '<tr data-id="' + esc(p.id) + '">' +
         '<td><b>' + repoHTML(p.repo, S.q) + '</b>' + (fav ? ' <span style="color:var(--star)">★</span>' : '') + (st ? ' <span class="badge ' + st + '">' + STATUS_LABEL[st] + '</span>' : '') + '</td>' +
         '<td class="td-nowrap"><span class="catpill"><span class="kdot" style="background:' + color + '"></span>' + esc(catName(p.category)) + '</span></td>' +
@@ -686,10 +709,11 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
         '<td class="td-nowrap">' + esc(p.language || '—') + '</td>' +
         '<td class="td-nowrap">' + p.weeks.map(function(w){ return '<span class="wkchip" style="margin-right:3px">' + weekTag(w) + '</span>'; }).join('') + '</td>' +
         '<td class="td-desc">' + hl(p.desc, S.q) + '</td>' +
+        '<td class="td-desc td-dom" title="' + esc(p.domestic) + '">' + (dparts.products ? hl(dparts.products, S.q) : '—') + '</td>' +
       '</tr>';
     }).join('');
     $('#content').innerHTML = '<div class="tablewrap"><table class="tb"><thead><tr>' +
-      '<th>项目</th><th>分类</th><th>线路</th><th>Star</th><th>最近更新</th><th>License</th><th>语言</th><th>入选周</th><th>摘要</th>' +
+      '<th>项目</th><th>分类</th><th>线路</th><th>Star</th><th>最近更新</th><th>License</th><th>语言</th><th>入选周</th><th>摘要</th><th>国内同类（免 VPN）</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
@@ -721,6 +745,11 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
     var statusSeg = ['', 'want', 'picked', 'skipped'].map(function(v){
       return '<button data-st="' + v + '" class="' + (st === v ? 'on' : '') + '">' + (v ? STATUS_LABEL[v] : '未标记') + '</button>';
     }).join('');
+    var dm = domSplit(p.domestic);
+    var domHTML = dm.products
+      ? '<div class="dom-box"><div class="dom-prod">' + esc(dm.products) + '<div class="dom-note">中国大陆可直接访问 · 无需 VPN</div></div>' +
+        (dm.lesson ? '<div class="dom-lesson"><b>PM 可借鉴</b>' + esc(dm.lesson) + '</div>' : '') + '</div>'
+      : '<div class="dom-none">暂无（等下一期补充）</div>';
 
     var html = '' +
       '<div class="drawer-head"><div class="dh-main">' +
@@ -737,6 +766,7 @@ td.td-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
         '<div class="d-sec"><h4>一句话摘要 · ' + esc(p.last_week) + '</h4><div class="d-desc">' + esc(p.desc) + '</div>' +
           (p.meta_desc ? '<div class="d-meta">' + esc(p.meta_desc) + '</div>' : '') +
         '</div>' +
+        '<div class="d-sec"><h4>国内同类 · 免 VPN 可直接访问</h4>' + domHTML + '</div>' +
         '<div class="d-sec"><h4>关键数据</h4><div class="d-grid">' +
           '<div class="d-cell"><div class="k">Star</div><div class="v">★ ' + fmtNum(p.stars) + (p.stars_delta && p.stars_delta > 0 ? ' <small style="color:var(--ok);font-weight:600">+' + fmtNum(p.stars_delta) + '</small>' : '') + '</div></div>' +
           '<div class="d-cell"><div class="k">最近 push</div><div class="v">' + esc(p.pushed || p.pushed_raw || '—') + '</div></div>' +
